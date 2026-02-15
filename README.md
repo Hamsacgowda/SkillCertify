@@ -40,8 +40,8 @@ SkillCertify is a comprehensive platform for managing quizzes, certificates, and
 ## Admin Credentials
 
 - **Admin Login Page**: `index.php?page=admin_login`
-- **Email**: `admin@skillcertify.com`
-- **Password**: `admin123`
+- **Email**: `admin@skill.com`
+- **Password**: `123456`
 
 ## Directory Structure
 
