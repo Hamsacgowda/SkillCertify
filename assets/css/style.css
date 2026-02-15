@@ -1,56 +1,318 @@
+/* ==========================================
+   COLOR SYSTEM (Knowledge & Trust Theme)
+========================================== */
+:root {
+    --primary: #1E3A8A;
+    --secondary: #3B82F6;
+    --accent: #22C55E;
+    --dark: #0F172A;
+    --light-bg: #F3F4F6;
+    --white: #FFFFFF;
+    --text-dark: #1F2937;
+    --border-light: #E5E7EB;
+}
+
+/* ==========================================
+   GLOBAL
+========================================== */
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background: #f5f7fa;
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    scroll-behavior: smooth;
 }
 
-/* NAVBAR */
-.navbar {
-    border-bottom: 1px solid #eee;
-}
-
-.search-box {
-    width: 250px;
-    border-radius: 50px;
-}
-
-/* HERO SECTION */
-.hero-section {
+.section-light {
+    background: var(--light-bg);
     padding: 80px 0;
-    background: linear-gradient(135deg, #eef2ff, #f8fafc);
 }
 
-.hero-title {
+.container {
+    max-width: 1200px;
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+.navbar {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Nav links */
+.custom-link {
+    position: relative;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.custom-link:hover {
+    color: var(--primary) !important;
+}
+
+.custom-link::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: var(--primary);
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.custom-link:hover::after {
+    width: 100%;
+}
+
+.active-link {
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+.hero-section {
+    padding: 120px 0;
+}
+
+.hero-section h1 {
     font-size: 48px;
     font-weight: 700;
-    color: #222;
+    line-height: 1.2;
 }
 
-.highlight {
-    color: #2563eb;
+.hero-section h1 span {
+    color: var(--primary);
 }
 
-.hero-text {
+.hero-section p {
     font-size: 18px;
-    color: #555;
-    margin-top: 20px;
+    color: #6B7280;
+    margin: 20px 0 30px;
 }
 
-.stats h3 {
-    font-weight: 700;
-}
-
-.btn-primary {
-    background: linear-gradient(45deg, #2563eb, #3b82f6);
+/* ==========================================
+   BUTTONS
+========================================== */
+.btn-primary-custom {
+    background: var(--primary);
     border: none;
-    padding: 12px 28px;
-    border-radius: 50px;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
-.btn-primary:hover {
-    background: linear-gradient(45deg, #1e40af, #2563eb);
+.btn-primary-custom:hover {
+    background: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(59,130,246,0.3);
 }
 
-.btn-outline-secondary {
-    border-radius: 50px;
-    padding: 12px 28px;
+.btn-outline-custom {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ==========================================
+   COURSE CARDS
+========================================== */
+.course-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.course-card h5 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.course-card p {
+    font-size: 14px;
+    color: #6B7280;
+}
+
+/* ==========================================
+   TABLES (ADMIN FIX)
+========================================== */
+table {
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+}
+
+table th {
+    background: var(--light-bg);
+    font-weight: 600;
+    padding: 14px;
+    font-size: 14px;
+}
+
+table td {
+    padding: 14px;
+    border-top: 1px solid var(--border-light);
+    font-size: 14px;
+}
+
+table tr:hover {
+    background: rgba(59,130,246,0.05);
+}
+
+/* ==========================================
+   GLASS CARD (Dashboard)
+========================================== */
+.glass-card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    padding: 30px;
+}
+
+/* ==========================================
+   DASHBOARD STATS
+========================================== */
+.glass-stat {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 25px;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+    transition: 0.3s ease;
+}
+
+.glass-stat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.07);
+}
+
+.stat-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #6B7280;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+/* ==========================================
+   FORMS (Professional Look)
+========================================== */
+input, select, textarea {
+    border-radius: 10px !important;
+    border: 1px solid var(--border-light) !important;
+    padding: 12px !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.1) !important;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 60px 0 30px;
+}
+
+footer h5 {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+footer a {
+    color: #9CA3AF;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* ==========================================
+   NOTIFICATIONS
+========================================== */
+.notification {
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification.success {
+    background: rgba(34,197,94,0.1);
+    color: var(--accent);
+}
+
+.notification.info {
+    background: rgba(59,130,246,0.1);
+    color: var(--secondary);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+.fade-up {
+    animation: fadeUp 0.6s ease forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   SCROLLBAR (Professional Touch)
+========================================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-bg);
 }

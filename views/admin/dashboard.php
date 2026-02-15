@@ -1,119 +1,216 @@
-
 <div class="container py-5">
-    <div class="row row-cols-1 row-cols-md-5 g-3 mb-5 fade-up">
+
+    <!-- =======================
+        STAT CARDS
+    ======================== -->
+    <div class="row row-cols-1 row-cols-md-5 g-4 mb-5">
+
+        <?php
+        $stats = [
+            ['Users', $totalUsers, 'fa-users', 'primary'],
+            ['Courses', $totalCourses ?? 0, 'fa-book', 'info'],
+            ['Quizzes', $totalQuizzes, 'fa-clipboard-list', 'success'],
+            ['Attempts', $totalAttempts, 'fa-user-graduate', 'warning'],
+            ['Revenue', $totalRevenue ?? 0, 'fa-indian-rupee-sign', 'danger']
+        ];
+        ?>
+
+        <?php foreach($stats as $stat): ?>
         <div class="col">
-            <a href="index.php?page=admin_users" class="text-decoration-none">
-                <div class="card border-0 shadow-sm p-3 text-center h-100 hover-lift">
-                    <div class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-2" style="width: 50px; height: 50px;">
-                        <i class="fas fa-users text-primary"></i>
-                    </div>
-                    <h5 class="text-muted small text-uppercase fw-bold mb-1" style="font-size: 0.7rem;">Total Users</h5>
-                    <h4 class="fw-bold text-dark mb-0"><?= number_format($totalUsers) ?></h4>
+            <div class="glass-stat text-center p-4 h-100">
+                <div class="icon-circle bg-<?= $stat[3] ?>">
+                    <i class="fas <?= $stat[2] ?>"></i>
                 </div>
-            </a>
+                <p class="stat-label"><?= $stat[0] ?></p>
+                <h3 class="stat-value counter"
+                    data-value="<?= is_numeric($stat[1]) ? $stat[1] : 0 ?>">
+                    <?= $stat[0] === 'Revenue' ? '₹'.number_format($stat[1]) : number_format($stat[1]) ?>
+                </h3>
+            </div>
         </div>
-        <div class="col">
-            <a href="index.php?page=admin_courses" class="text-decoration-none">
-                <div class="card border-0 shadow-sm p-3 text-center h-100 hover-lift">
-                    <div class="rounded-circle bg-info bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-2" style="width: 50px; height: 50px;">
-                        <i class="fas fa-book text-info"></i>
-                    </div>
-                    <h5 class="text-muted small text-uppercase fw-bold mb-1" style="font-size: 0.7rem;">Total Courses</h5>
-                    <h4 class="fw-bold text-dark mb-0"><?= number_format($totalCourses ?? 0) ?></h4>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a href="index.php?page=admin_quizzes" class="text-decoration-none">
-                <div class="card border-0 shadow-sm p-3 text-center h-100 hover-lift">
-                    <div class="rounded-circle bg-success bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-2" style="width: 50px; height: 50px;">
-                        <i class="fas fa-clipboard-list text-success"></i>
-                    </div>
-                    <h5 class="text-muted small text-uppercase fw-bold mb-1" style="font-size: 0.7rem;">Total Quizzes</h5>
-                    <h4 class="fw-bold text-dark mb-0"><?= number_format($totalQuizzes) ?></h4>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a href="index.php?page=admin_results" class="text-decoration-none">
-                <div class="card border-0 shadow-sm p-3 text-center h-100 hover-lift">
-                    <div class="rounded-circle bg-warning bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-2" style="width: 50px; height: 50px;">
-                        <i class="fas fa-user-graduate text-warning"></i>
-                    </div>
-                    <h5 class="text-muted small text-uppercase fw-bold mb-1" style="font-size: 0.7rem;">Total Attempts</h5>
-                    <h4 class="fw-bold text-dark mb-0"><?= number_format($totalAttempts) ?></h4>
-                </div>
-            </a>
-        </div>
-        <div class="col">
-            <a href="index.php?page=admin_payments" class="text-decoration-none">
-                <div class="card border-0 shadow-sm p-3 text-center h-100 hover-lift">
-                    <div class="rounded-circle bg-danger bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-2" style="width: 50px; height: 50px;">
-                        <i class="fas fa-indian-rupee-sign text-danger"></i>
-                    </div>
-                    <h5 class="text-muted small text-uppercase fw-bold mb-1" style="font-size: 0.7rem;">Total Revenue</h5>
-                    <h4 class="fw-bold text-dark mb-0">₹<?= number_format($totalRevenue ?? 0, 0) ?></h4>
-                </div>
-            </a>
-        </div>
+        <?php endforeach; ?>
+
     </div>
 
+
+    <!-- =======================
+        ANALYTICS SECTION
+    ======================== -->
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+            <div class="glass-card p-4">
+                <h5 class="fw-bold mb-4">Monthly Users</h5>
+                <canvas id="usersChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="glass-card p-4">
+                <h5 class="fw-bold mb-4">Monthly Revenue</h5>
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="glass-card p-4">
+                <h5 class="fw-bold mb-4">Monthly Attempts</h5>
+                <canvas id="attemptsChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =======================
+        MANAGEMENT + STATUS
+    ======================== -->
     <div class="row g-4">
+
         <div class="col-md-8">
-            <div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 20px;">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h5 class="fw-bold mb-0">Quick Management</h5>
-                </div>
+            <div class="glass-card p-4 h-100">
+                <h5 class="fw-bold mb-4">Quick Management</h5>
+
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <a href="index.php?page=admin_add_quiz" class="btn btn-outline-primary w-100 py-3 rounded-3 text-start px-4">
-                            <i class="fas fa-plus-circle me-3"></i> Create New Quiz Assessment
+                        <a href="index.php?page=admin_add_quiz" class="admin-btn">
+                            <i class="fas fa-plus-circle"></i> Create Quiz
                         </a>
                     </div>
                     <div class="col-md-6">
-                        <a href="index.php?page=admin_courses" class="btn btn-outline-info w-100 py-3 rounded-3 text-start px-4">
-                            <i class="fas fa-book me-3"></i> Manage Educational Courses
+                        <a href="index.php?page=admin_courses" class="admin-btn">
+                            <i class="fas fa-book"></i> Manage Courses
                         </a>
                     </div>
                     <div class="col-md-6">
-                        <a href="index.php?page=admin_certificates" class="btn btn-outline-primary w-100 py-3 rounded-3 text-start px-4">
-                            <i class="fas fa-certificate me-3"></i> Review Issued Certificates
+                        <a href="index.php?page=admin_certificates" class="admin-btn">
+                            <i class="fas fa-certificate"></i> Certificates
                         </a>
                     </div>
                     <div class="col-md-6">
-                        <a href="index.php?page=admin_users" class="btn btn-outline-primary w-100 py-3 rounded-3 text-start px-4">
-                            <i class="fas fa-user-edit me-3"></i> User Access Control
+                        <a href="index.php?page=admin_users" class="admin-btn">
+                            <i class="fas fa-user-edit"></i> Users
                         </a>
                     </div>
                     <div class="col-md-6">
-                        <a href="index.php?page=logout" class="btn btn-outline-danger w-100 py-3 rounded-3 text-start px-4">
-                            <i class="fas fa-sign-out-alt me-3"></i> Secure Portal Sign Out
+                        <a href="index.php?page=logout" class="admin-btn logout">
+                            <i class="fas fa-sign-out-alt"></i> Logout
                         </a>
                     </div>
                 </div>
             </div>
         </div>
-        
+
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 20px;">
-                <h5 class="fw-bold mb-4">System Notifications</h5>
-                <div class="alert bg-success bg-opacity-10 border-0 text-success small mb-3">
-                    <i class="fas fa-info-circle me-2"></i> All systems are running smoothly.
+            <div class="glass-card p-4 h-100">
+                <h5 class="fw-bold mb-4">System Status</h5>
+
+                <div class="notification success">
+                    <i class="fas fa-check-circle"></i>
+                    All systems operational
                 </div>
-                <div class="alert bg-primary bg-opacity-10 border-0 text-primary small mb-0">
-                    <i class="fas fa-star me-2"></i> 5 new users registered today!
+
+                <div class="notification info mt-3">
+                    <i class="fas fa-user-plus"></i>
+                    5 new users today
                 </div>
             </div>
         </div>
+
     </div>
+
 </div>
 
-<style>
-    .hover-lift {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+<!-- =======================
+    CHART.JS CDN
+======================== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const monthLabels = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+const usersData = <?= json_encode($usersData ?? array_fill(0,12,0)) ?>;
+const revenueData = <?= json_encode($revenueData ?? array_fill(0,12,0)) ?>;
+const attemptsData = <?= json_encode($attemptsData ?? array_fill(0,12,0)) ?>;
+
+
+// USERS CHART
+new Chart(document.getElementById('usersChart'), {
+    type: 'line',
+    data: {
+        labels: monthLabels,
+        datasets: [{
+            label: 'Users',
+            data: usersData,
+            borderColor: '#4e73df',
+            backgroundColor: 'rgba(78,115,223,0.1)',
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } }
     }
-    .hover-lift:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+});
+
+
+// REVENUE CHART
+new Chart(document.getElementById('revenueChart'), {
+    type: 'bar',
+    data: {
+        labels: monthLabels,
+        datasets: [{
+            label: 'Revenue',
+            data: revenueData,
+            backgroundColor: '#1cc88a'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } }
     }
-</style>
+});
+
+
+// ATTEMPTS CHART
+new Chart(document.getElementById('attemptsChart'), {
+    type: 'line',
+    data: {
+        labels: monthLabels,
+        datasets: [{
+            label: 'Attempts',
+            data: attemptsData,
+            borderColor: '#f6c23e',
+            backgroundColor: 'rgba(246,194,62,0.1)',
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } }
+    }
+});
+
+
+// =======================
+// ANIMATED COUNTERS
+// =======================
+document.querySelectorAll('.counter').forEach(counter => {
+    const updateCount = () => {
+        const target = +counter.getAttribute('data-value');
+        const count = +counter.innerText.replace(/[^0-9]/g,'');
+        const increment = target / 50;
+
+        if(count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCount, 20);
+        } else {
+            counter.innerText = target.toLocaleString();
+        }
+    };
+    updateCount();
+});
+</script>
