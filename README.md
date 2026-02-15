@@ -37,11 +37,6 @@ SkillCertify is a comprehensive platform for managing quizzes, certificates, and
 5.  **Access the Application**:
     Navigate to `http://localhost/SkillCertify/` in your browser.
 
-## Admin Credentials
-
-- **Admin Login Page**: `index.php?page=admin_login`
-- **Email**: `admin@skill.com`
-- **Password**: `123456`
 
 ## Directory Structure
 

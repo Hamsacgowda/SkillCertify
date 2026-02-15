@@ -1,5 +1,3 @@
-<?php include 'views/layout/header.php'; ?>
-
 <section class="hero-section">
     <div class="container">
         <div class="row align-items-center">
@@ -47,5 +45,3 @@
         </div>
     </div>
 </section>
-
-<?php include 'views/layout/footer.php'; ?>
